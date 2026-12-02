@@ -138,14 +138,28 @@ def _fmt_duration_ms(ms: int) -> str:
     return f"{sec:.1f}".replace(".", ",") + "s"
 
 
+def _pretty_type(typ: str) -> str:
+    t = (typ or "").lower()
+    if t == "shock":
+        return "Shocked"
+    if t == "vibrate":
+        return "Vibrated"
+    if t in ("sound", "beep"):
+        return "Beep"
+    if t == "stop":
+        return "Stopped"
+    return typ or "Action"
+
+
 def _record_action(typ: str, intensity, duration_text: str, by: str = "you", fire_event: bool = True) -> None:
     by = _clamp_name(by) or "you"
+    pretty = _pretty_type(typ)
     with _lock:
-        _state["type"] = typ
+        _state["type"] = pretty
         _state["intensity"] = intensity
         _state["duration"] = duration_text or ""
         _state["by"] = by
-        parts = [typ]
+        parts = [pretty]
         if intensity is not None:
             parts.append(f"{intensity}%")
         if duration_text:
