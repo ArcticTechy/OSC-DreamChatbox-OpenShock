@@ -1,70 +1,21 @@
-# Shocker plugin for OSC-DreamChatbox
+# Shocker plugin for OSC-DreamChatbox (rebuild)
 
-OpenShock **and** PiShock control, with optional **full chatbox replace** when a shock happens.
+OpenShock only. **Real-time via SignalR** — no log polling.
 
-**Plugin id:** `shocker` → placeholders are `{shocker}`, `{shocker_last}`, …
+- Live shock events arrive over the WebSocket the moment they happen.
+- API is only hit on startup / Refresh (to list shockers) and when you press a button.
+- Automatic reconnect with a ~13 s keepalive.
 
-Repo: https://github.com/ArcticTechy/OSC-DreamChatbox-OpenShock
+**Plugin id:** `shocker`
 
 ## Install
 
-**Clean single-file version (v2.2.0).** Only `plugin.json` + `main.py` are required.
-
-
-1. Install from this GitHub repo **or** zip the folder so it contains `plugin.json` + `main.py`.
-2. Folder name must match the id: `…/plugins/shocker/`
+1. Unzip so the folder is named `shocker`.
+2. Put it in your OSC-DreamChatbox plugins folder.
 3. Enable the plugin and open settings.
+4. Paste your OpenShock API token (needs **Shockers → Use**).
+5. Hit **Refresh** — the Available list shows each tracker on its own line. Copy the UUID into the Shocker ID field if you want a specific one (leave empty to auto-pick the first).
 
-If you had v1/v2 under the old `openshock` id, remove that folder and install this one as `shocker`.
+Placeholders: `{shocker}`, `{shocker_last}`, `{shocker_by}`, `{shocker_type}`, `{shocker_intensity}`, `{shocker_duration}`, `{shocker_device}`.
 
-## Placeholders
-
-| Placeholder | Meaning |
-|-------------|---------| 
-| `{shocker}` | Idle status line, **or** the event line while an event is active |
-| `{shocker_status}` | Connected / Offline / Error |
-| `{shocker_last}` | Last command (includes `by Name` when live) |
-| `{shocker_type}` | Shock / Vibrate / Sound / Stop / Beep |
-| `{shocker_intensity}` | Intensity |
-| `{shocker_duration}` | Duration text (`0.3 s`, `1 s`, `1.5 s`, …) |
-| `{shocker_device}` | Selected shocker name |
-| `{shocker_by}` | Who triggered it (`you` or a username) |
-| `{shocker_event}` | Event line only while showing, else empty |
-
-## Live event (replace chatbox)
-
-Settings → **Live event (replace chatbox)**:
-
-1. Turn on **Replace chatbox on action**
-2. Edit **Event template**, e.g.  
-   `⚡ {shocker_type} {shocker_intensity}% {shocker_duration} by {shocker_by}`
-3. Set **Show for** (seconds)
-
-When you press a button (or OpenShock live log sees someone else), the plugin:
-
-- builds the event line from the template  
-- calls `api.refresh()`  
-- uses **`on_text()`** so the **entire** VRChat chatbox becomes that line for a few seconds  
-- then returns to your normal AIO / status text
-
-## Backends
-
-### OpenShock
-API token + shocker UUID. Optional **Watch live logs** polls who triggered actions on the website.
-
-### PiShock
-Username + API key + share code. Duration in whole seconds (1–15).
-
-
-## Idle last-message timeout
-
-Settings → **Chatbox line (idle)** → **Last action stays for** (seconds).
-
-- `0` = forever (default)
-- Otherwise the last shock disappears from the normal status line after that many seconds
-
-Independent of the full chatbox replace event. Durations are shown as `0.3 s`, `1 s`, `1.5 s`, etc.
-
-## Licence
-
-GPL-3.0-or-later
+Duration is clamped to 30 000 ms. Names are clamped to 20 characters (control chars stripped).
