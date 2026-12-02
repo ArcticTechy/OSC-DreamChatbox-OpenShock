@@ -38,7 +38,7 @@
       "expanded": true,
       "items": [
         {"key": "event_enabled", "type": "bool", "label": "Replace chatbox on action", "default": true},
-        {"key": "event_template", "type": "text", "label": "Event template", "default": "⚡ '{shocker_device}' {shocker_intensity}%:{shocker_duration} by {shocker_by}"},
+        {"key": "event_template", "type": "text", "label": "Event template", "default": "⚡Shocked using '{shocker_device}' {shocker_intensity}% : {shocker_duration} by {shocker_by}⚡"},
         {"key": "event_seconds", "type": "int", "label": "Show for", "default": 4, "min": 1, "max": 30, "suffix": " s"}
       ]
     },

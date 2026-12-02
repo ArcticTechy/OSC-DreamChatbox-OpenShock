@@ -133,11 +133,9 @@ def _fmt_duration_ms(ms: int) -> str:
     if ms <= 0:
         return ""
     sec = ms / 1000.0
-    if sec >= 10:
-        return f"{int(sec)} s"
-    if abs(sec - int(sec)) < 0.05:
-        return f"{int(sec)} s"
-    return f"{sec:.1f}".replace(".", ",") + " s"
+    if sec >= 10 or abs(sec - int(sec)) < 0.05:
+        return f"{int(sec)}s"
+    return f"{sec:.1f}".replace(".", ",") + "s"
 
 
 def _record_action(typ: str, intensity, duration_text: str, by: str = "you", fire_event: bool = True) -> None:
