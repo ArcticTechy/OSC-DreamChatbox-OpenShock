@@ -1,7 +1,7 @@
 {
   "id": "shocker",
   "name": "Shocker (OpenShock)",
-  "version": "2.4.1-signalr",
+  "version": "3.0.0",
   "author": "ArcticTechy",
   "description": "OpenShock control + live chatbox. Real-time via SignalR — no log polling.",
   "image": "logo.png",

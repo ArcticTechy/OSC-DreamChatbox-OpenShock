@@ -1,10 +1,13 @@
-# Shocker plugin for OSC-DreamChatbox (rebuild)
+# Shocker plugin for OSC-DreamChatbox (v3.0.0)
 
 OpenShock only. **Real-time via SignalR** — no log polling.
 
-- Live shock events arrive over the WebSocket the moment they happen.
-- API is only hit on startup / Refresh (to list shockers) and when you press a button.
-- Automatic reconnect with a ~13 s keepalive.
+**Changes in v3**
+- Removed PiShock support (no device available to test it).
+- Switched live events from log polling to SignalR (WebSocket) so shocks appear instantly without spamming the API.
+- Available list shows each tracker on its own line after Refresh.
+- Duration shown as `1s` / `3s` / `0,3s`.
+- Default chatbox template uses the action type (Shocked / Vibrated / Beep).
 
 **Plugin id:** `shocker`
 
