@@ -3,6 +3,7 @@
   "name": "Shocker (OpenShock)",
   "version": "3.0.0",
   "author": "ArcticTechy",
+  "discord_id": "147014884394008576",
   "description": "OpenShock control + live chatbox. Real-time via SignalR — no log polling.",
   "image": "logo.png",
   "Github": "https://github.com/ArcticTechy/OSC-DreamChatbox-OpenShock",
