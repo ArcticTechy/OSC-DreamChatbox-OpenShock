@@ -220,39 +220,6 @@ def _os_ensure_shocker() -> str:
     return ""
 
 
-def _update_shocker_choices(items: list) -> None:
-    """Rewrite the choices in plugin.json so the dropdown shows name (id).
-    Takes effect after the plugin is reloaded (toggle off/on)."""
-    if not items or _api is None:
-        return
-    try:
-        import os
-        here = os.path.dirname(os.path.abspath(__file__))
-        path = os.path.join(here, "plugin.json")
-        if not os.path.isfile(path):
-            return
-        with open(path, "r", encoding="utf-8") as f:
-            data = json.load(f)
-        choices = [{"value": "", "label": "(auto – first shocker)"}]
-        for s in items:
-            label = f"{s.get('name') or 'unnamed'} ({s['id']})"
-            choices.append({"value": s["id"], "label": label})
-        def walk(settings):
-            for item in settings or []:
-                if item.get("key") == "os_shocker_id":
-                    item["choices"] = choices
-                    return True
-                if item.get("type") == "group" and walk(item.get("items")):
-                    return True
-            return False
-        if walk(data.get("settings")):
-            with open(path, "w", encoding="utf-8") as f:
-                json.dump(data, f, indent=2, ensure_ascii=False)
-            _log(f"Wrote {len(choices)-1} shocker(s) into dropdown (reload plugin to see them)")
-    except Exception as e:
-        _log(f"Could not update dropdown choices: {e}")
-
-
 def _os_refresh_shockers() -> None:
     if not _os_token():
         _set_status("not configured")
@@ -577,7 +544,7 @@ def _signalr_loop() -> None:
             except Exception:
                 pass
         if not _stop.is_set():
-            _stop.wait(5)
+            _stop.wait(6)
 
 
 def _ensure_signalr() -> None:
