@@ -13,9 +13,9 @@ OpenShock only. **Real-time via SignalR** — no log polling.
 
 ## Install
 
-1. Unzip so the folder is named `shocker`.
-2. Put it in your OSC-DreamChatbox plugins folder.
-3. Enable the plugin and open settings.
+1. Download the source as a `.zip` from the [releases page](https://github.com/ArcticTechy/OSC-DreamChatbox-OpenShock/releases) (or use “Download ZIP” on the repo).
+2. In OSC-DreamChatbox open **Plugins → Install** and select the zip file.
+3. Enable the plugin and open its settings.
 4. Paste your OpenShock API token (needs **Shockers → Use**).
 5. Hit **Refresh** — the Available list shows each tracker on its own line. Copy the UUID into the Shocker ID field if you want a specific one (leave empty to auto-pick the first).
 
